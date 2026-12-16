@@ -17,6 +17,12 @@ jobs:
         manylinux: auto
         command: build
         args: --release --sdist -o dist --find-interpreter
+    - name: Test installed wheel
+      run: |
+        python3 -m venv "$RUNNER_TEMP/graphql-core-rs-test"
+        test_python="$RUNNER_TEMP/graphql-core-rs-test/bin/python"
+        "$test_python" -m pip install --disable-pip-version-check --no-index --no-deps --only-binary :all: --find-links dist python-graphql-core-rs
+        "$test_python" -m unittest discover -s tests -v
     - name: Upload wheels
       uses: actions/upload-artifact@v7.0.2
       with:

@@ -8,13 +8,13 @@
 
 <h1>python-graphql-core-rs</h1>
 
-A high-performance GraphQL parser for Python, powered by Rust.
-
-This library provides Python bindings to the [graphql-parser](https://crates.io/crates/graphql-parser) Rust crate, offering fast and reliable GraphQL query parsing through native extensions.
+Parse and format GraphQL queries and schemas from Python with the Rust [graphql-parser](https://crates.io/crates/graphql-parser) crate.
 
 ## Features
 
-- Fast GraphQL query parsing using Rust's graphql-parser
+- Format executable documents (queries, mutations, subscriptions, and fragments)
+- Format schemas written in GraphQL Schema Definition Language (SDL)
+- Minify executable documents without rewriting string or number literals
 - Native Python extension built with PyO3
 - Supports Python 3.11+ (CPython and PyPy)
 
@@ -22,7 +22,7 @@ This library provides Python bindings to the [graphql-parser](https://crates.io/
 
 ### From Source
 
-Requires [Rust](https://rustup.rs/) and [Maturin](https://github.com/PyO3/maturin):
+Requires [Rust](https://rustup.rs/). In an active Python virtual environment:
 
 ```bash
 pip install maturin
@@ -44,17 +44,25 @@ query GetUser($id: ID!) {
 }
 """
 
-result = graphql_core_rs.parse(query)
-print(result)
+print(graphql_core_rs.parse(query))
+print(graphql_core_rs.minify_query(query))
+
+schema = "type Query { greeting: String! }"
+print(graphql_core_rs.parse_schema(schema))
 ```
+
+All three functions take GraphQL source text as a Python string and return a string. Invalid syntax raises `ValueError` with the parser's diagnostic. They use the syntax supported by the upstream parser and don't execute operations or validate them against a schema.
+
+`parse` and `parse_schema` use the upstream formatter and don't retain comments. `minify_query` removes comments and other ignored tokens while preserving literal spellings and the spaces needed to separate tokens.
 
 ## Development
 
-Build the extension in development mode:
+Build and test the extension in an active Python virtual environment:
 
 ```bash
 pip install -r requirements.txt
 maturin develop
+python -m unittest discover -s tests -v
 ```
 
 Run with release optimizations:
@@ -77,7 +85,7 @@ The run bumps the version in `Cargo.toml` and `Cargo.lock`, pushes the version c
 
 - Python 3.11+
 - Rust toolchain
-- Maturin 1.15.x
+- Maturin 1.15 or newer (before 2.0)
 
 ## License
 
