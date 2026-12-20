@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/banner.png" alt="python-graphql-core-rs: Python binding to Rust&#x27;s graphql-parser that parses and formats GraphQL queries" width="880"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="graphql-core-rs: Python binding to Rust&#x27;s graphql-parser that parses and formats GraphQL queries" width="880"></p>
 
 <p align="center"><strong>Python binding to Rust's graphql-parser that parses and formats GraphQL queries</strong></p>
 
@@ -6,7 +6,7 @@
 
 <p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 
-<h1>python-graphql-core-rs</h1>
+<h1>graphql-core-rs</h1>
 
 Parse and format GraphQL queries and schemas from Python with the Rust [graphql-parser](https://crates.io/crates/graphql-parser) crate.
 
