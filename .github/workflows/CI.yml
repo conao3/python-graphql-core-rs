@@ -7,16 +7,38 @@ on:
       - master
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
-  linux:
+  lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
     - uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+    - name: Check formatting
+      run: cargo fmt --check
+    - name: Run Clippy
+      run: cargo clippy --locked --all-targets -- -D warnings
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
     - uses: PyO3/maturin-action@v1.51.0
       with:
         manylinux: auto
         command: build
-        args: --release --sdist -o dist --find-interpreter
+        args: --locked --release --sdist -o dist --find-interpreter
     - name: Test installed wheel
       run: |
         python3 -m venv "$RUNNER_TEMP/graphql-core-rs-test"
@@ -31,12 +53,22 @@ jobs:
 
   windows:
     runs-on: windows-latest
+    timeout-minutes: 45
     steps:
     - uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
     - uses: PyO3/maturin-action@v1.51.0
       with:
         command: build
-        args: --release -o dist --find-interpreter
+        args: --locked --release -o dist --find-interpreter
+    - name: Test installed wheel
+      shell: bash
+      run: |
+        python -m venv "$RUNNER_TEMP/graphql-core-rs-test"
+        test_python="$RUNNER_TEMP/graphql-core-rs-test/Scripts/python.exe"
+        "$test_python" -m pip install --disable-pip-version-check --no-index --no-deps --only-binary :all: --find-links dist python-graphql-core-rs
+        "$test_python" -m unittest discover -s tests -v
     - name: Upload wheels
       uses: actions/upload-artifact@v7.0.2
       with:

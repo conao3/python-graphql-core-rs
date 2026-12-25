@@ -137,7 +137,7 @@ jobs:
         with:
           manylinux: auto
           command: build
-          args: --release --sdist -o dist --find-interpreter
+          args: --locked --release --sdist -o dist --find-interpreter
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: wheels-linux
@@ -157,7 +157,7 @@ jobs:
       - uses: PyO3/maturin-action@v1.51.0
         with:
           command: build
-          args: --release -o dist --find-interpreter
+          args: --locked --release -o dist --find-interpreter
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: wheels-windows
@@ -177,7 +177,7 @@ jobs:
       - uses: PyO3/maturin-action@v1.51.0
         with:
           command: build
-          args: --release -o dist --target universal2-apple-darwin --find-interpreter
+          args: --locked --release -o dist --target universal2-apple-darwin --find-interpreter
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: wheels-macos

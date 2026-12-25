@@ -1,8 +1,8 @@
-<p align="center"><img src="docs/assets/banner.png" alt="graphql-core-rs: Python binding to Rust&#x27;s graphql-parser that parses and formats GraphQL queries" width="880"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/conao3/python-graphql-core-rs/master/docs/assets/banner.png" alt="graphql-core-rs: Python binding to Rust&#x27;s graphql-parser that parses and formats GraphQL queries" width="880"></p>
 
 <p align="center"><strong>Python binding to Rust's graphql-parser that parses and formats GraphQL queries</strong></p>
 
-<p align="center"><a href="https://github.com/conao3/python-graphql-core-rs/actions/workflows/CI.yml"><img src="https://github.com/conao3/python-graphql-core-rs/actions/workflows/CI.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://github.com/conao3/python-graphql-core-rs/releases"><img src="https://img.shields.io/github/v/tag/conao3/python-graphql-core-rs" alt="Latest tag"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/python-graphql-core-rs" alt="License"></a> <a href="https://github.com/conao3/python-graphql-core-rs/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-graphql-core-rs?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="https://github.com/conao3/python-graphql-core-rs/actions/workflows/CI.yml"><img src="https://github.com/conao3/python-graphql-core-rs/actions/workflows/CI.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://github.com/conao3/python-graphql-core-rs/releases"><img src="https://img.shields.io/github/v/tag/conao3/python-graphql-core-rs" alt="Latest tag"></a> <a href="https://github.com/conao3/python-graphql-core-rs/blob/master/LICENSE"><img src="https://img.shields.io/github/license/conao3/python-graphql-core-rs" alt="License"></a> <a href="https://github.com/conao3/python-graphql-core-rs/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-graphql-core-rs?style=flat" alt="GitHub stars"></a></p>
 
 <p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 
@@ -51,9 +51,9 @@ schema = "type Query { greeting: String! }"
 print(graphql_core_rs.parse_schema(schema))
 ```
 
-All three functions take GraphQL source text as a Python string and return a string. Invalid syntax raises `ValueError` with the parser's diagnostic. They use the syntax supported by the upstream parser and don't execute operations or validate them against a schema.
+All three functions take GraphQL source text as a Python string and return a string. Invalid syntax raises `ValueError` with the parser's diagnostic. They use the syntax supported by the upstream parser and don't execute operations or validate them against a schema. The upstream parser limits nesting to 50 levels, limits integers to 64 bits, and rejects some valid literals such as the float `1e9` (write `1e+9`) and surrogate pair escapes.
 
-`parse` and `parse_schema` use the upstream formatter and don't retain comments. `minify_query` removes comments and other ignored tokens while preserving literal spellings and the spaces needed to separate tokens.
+`parse` and `parse_schema` use the upstream formatter. They don't retain comments, and they sort the fields of input object values by name. Quoted strings and floats keep their spelling. Block strings keep their value: multiline ones are reindented, and single-line ones become quoted strings. `minify_query` removes comments and other ignored tokens while preserving literal spellings and the spaces needed to separate tokens.
 
 ## Development
 
@@ -63,6 +63,13 @@ Build and test the extension in an active Python virtual environment:
 pip install -r requirements.txt
 maturin develop
 python -m unittest discover -s tests -v
+```
+
+CI also requires clean formatting and lints:
+
+```bash
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
 ```
 
 Run with release optimizations:

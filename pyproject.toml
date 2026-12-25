@@ -4,10 +4,20 @@ build-backend = "maturin"
 
 [project]
 name = "python-graphql-core-rs"
+description = "Parse, format and minify GraphQL documents with Rust's graphql-parser"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["formatter", "graphql", "minifier", "parser"]
 dynamic = ["version"]
 requires-python = ">=3.11"
 classifiers = [
     "Programming Language :: Rust",
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
+    "Typing :: Typed",
 ]
+
+[project.urls]
+Repository = "https://github.com/conao3/python-graphql-core-rs"
+Issues = "https://github.com/conao3/python-graphql-core-rs/issues"
