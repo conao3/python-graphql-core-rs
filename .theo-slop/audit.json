@@ -1,0 +1,24 @@
+{
+  "base": "93fadc4efd16c6f5ebaeb3f885649e41d9c026f7",
+  "stage": 1,
+  "reviewed": ["build.rs", "graphql_core_rs.pyi", "src/lib.rs", "src/literals.rs", "tests/test_graphql_core_rs.py"],
+  "findings": [
+    {
+      "id": "A1",
+      "category": "duplicated work",
+      "locations": ["src/lib.rs:49-55", "src/lib.rs:60-66", "src/literals.rs:72-95"],
+      "condition": "Source.literals is empty",
+      "evidence": "The validation and formatting parsers receive identical bytes. Both successful calls construct a full AST.",
+      "verification": "Compare the single-parse prototype with the original on both workloads in 10wh.md."
+    },
+    {
+      "id": "A2",
+      "category": "upstream syntax bug",
+      "locations": ["src/literals.rs:186-195", "src/lib.rs:52", "src/lib.rs:63", "src/lib.rs:74"],
+      "condition": "Raw U+000D inside an ordinary quoted string",
+      "evidence": "parse, parse_schema and minify_query accept and emit a raw carriage return. The LF control raises ValueError.",
+      "verification": "Run the Python example in audit.md with the baseline extension."
+    }
+  ],
+  "no_findings": ["tests that cannot fail", "redundant wrappers", "comments repeating code", "dead legacy paths", "fixed sleeps"]
+}

@@ -1,0 +1,36 @@
+{
+  "base": "93fadc4efd16c6f5ebaeb3f885649e41d9c026f7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "rust": "1.101.0",
+  "build": "cargo build --locked --release",
+  "extension": "target/release/libgraphql_core_rs.so copied as graphql_core_rs.so on PYTHONPATH",
+  "command": "python -m unittest discover -s tests -v",
+  "tests_per_run": 21,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observed_flakes": 0,
+  "wall_ms_including_startup": [
+    188.133,
+    147.257,
+    218.899,
+    123.697,
+    103.71,
+    112.404,
+    95.641,
+    106.264,
+    177.125,
+    153.245
+  ],
+  "median_ms": 135.477
+}
