@@ -48,6 +48,10 @@ fn format_query<'a>(document: Document<'a, &'a str>) -> String {
 #[pyfunction]
 fn parse(query: &str) -> PyResult<String> {
     let source = Source::new(query);
+    if !source.has_literals() {
+        let document = graphql_parser::parse_query::<&str>(query).map_err(syntax_error)?;
+        return Ok(format_query(document));
+    }
     // Diagnostics come from the unmasked source.
     graphql_parser::parse_query::<&str>(&source.parseable()).map_err(syntax_error)?;
     let masked = source.masked();
@@ -59,6 +63,10 @@ fn parse(query: &str) -> PyResult<String> {
 #[pyfunction]
 fn parse_schema(schema: &str) -> PyResult<String> {
     let source = Source::new(schema);
+    if !source.has_literals() {
+        let document = graphql_parser::parse_schema::<&str>(schema).map_err(syntax_error)?;
+        return Ok(document.to_string());
+    }
     // Diagnostics come from the unmasked source.
     graphql_parser::parse_schema::<&str>(&source.parseable()).map_err(syntax_error)?;
     let masked = source.masked();

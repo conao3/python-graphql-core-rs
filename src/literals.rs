@@ -64,6 +64,12 @@ impl<'a> Source<'a> {
         Self { text, literals }
     }
 
+    /// Whether masking changes the source. Without literals the masked source is
+    /// the source itself, so a single parse both validates and formats it.
+    pub fn has_literals(&self) -> bool {
+        !self.literals.is_empty()
+    }
+
     /// Return the source with a block string content that upstream can decode.
     ///
     /// Only non-ASCII whitespace inside block strings is replaced, one character
