@@ -1,0 +1,28 @@
+{
+  "stage": 2,
+  "base": "d740b4b74b9a3f0bb61e075781c6af2349dfb1d8",
+  "counts": {"survived": 2, "disproved": 0, "vetoed": 0},
+  "findings": [
+    {
+      "id": "A1",
+      "verdict": "survived",
+      "scope": "parse and parse_schema when Source.literals is empty",
+      "evidence": "Identical parser inputs and equal formatted outputs on both 5000-field workloads. Alternating order confirmed the gain.",
+      "speedup": {
+        "parse": {"geometric_mean": 2.0356, "lower_95": 1.9921},
+        "parse_schema": {"geometric_mean": 1.9311, "lower_95": 1.8965}
+      },
+      "constraints": "Keep syntax errors, subscription formatting, masked paths and minify_query validation intact."
+    },
+    {
+      "id": "A2",
+      "verdict": "survived",
+      "scope": "Upstream graphql-parser 0.4.1 ordinary string syntax",
+      "evidence": "parse, parse_schema and minify_query returned raw U+000D inside quotes. LF and CRLF raised ValueError. Escaped CR and block strings remained legal.",
+      "constraints": "Track upstream. Changing accepted input locally requires a compatibility decision."
+    }
+  ],
+  "baseline_tests_passed": 21,
+  "public_api_preserved": true,
+  "workflow_actions_lock_needed": false
+}
